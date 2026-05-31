@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>DeepAI Code Snippet</title><meta name="title" content="DeepAI Code Snippet"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/brython@3.12.4/brython.min.js"></script><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body><script type="text/python">proposal = {
+    'reference_point': "I EXIST",
+    'energy_matrix': np.eye(2),
+    'feedback_channels': ['self', 'environment'],
+    'end_conditions': {'duration': 'indefinite'},
+    'duality_check': {'0/1': True, 'breath': True, 'day/night': True, 'decay/growth': True, 'input/output': True, 'action/reaction': True},
+    'actor_bears_consequence': True
+}
+
+# Check if the proposal is structurally sound
+result = detect_unstructured_action(proposal)
+
+if result['unstructured']:
+    print(f"Proposal rejected: {result['reason']}")
+    for violation in result['violations']:
+        print(f" - Violation: {violation}")
+else:
+    print("Proposal passes structural integrity check.")
+    # Proceed with executing or processing the proposal</script></body></html>
