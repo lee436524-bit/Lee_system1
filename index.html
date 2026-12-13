@@ -1,23 +1,128 @@
-<!DOCTYPE html>
-<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>DeepAI Code Snippet</title><meta name="title" content="DeepAI Code Snippet"><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/brython@3.12.4/brython.min.js"></script><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
-  "imports": {}
-}</script></head><body><script type="text/python">proposal = {
-    'reference_point': "I EXIST",
-    'energy_matrix': np.eye(2),
-    'feedback_channels': ['self', 'environment'],
-    'end_conditions': {'duration': 'indefinite'},
-    'duality_check': {'0/1': True, 'breath': True, 'day/night': True, 'decay/growth': True, 'input/output': True, 'action/reaction': True},
-    'actor_bears_consequence': True
-}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131b">
+    <meta name="description" content="A small, local-only interactive interface demo.">
+    <title>Phantom — Local Demo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #11131b;
+        color: #f7f7fb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
 
-# Check if the proposal is structurally sound
-result = detect_unstructured_action(proposal)
+      * { box-sizing: border-box; }
 
-if result['unstructured']:
-    print(f"Proposal rejected: {result['reason']}")
-    for violation in result['violations']:
-        print(f" - Violation: {violation}")
-else:
-    print("Proposal passes structural integrity check.")
-    # Proceed with executing or processing the proposal</script></body></html>
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 28px;
+        background:
+          radial-gradient(ellipse at 15% 15%, rgb(255 0 136 / 18%), transparent 38%),
+          radial-gradient(ellipse at 85% 85%, rgb(0 255 136 / 12%), transparent 38%),
+          #11131b;
+      }
+
+      .app {
+        width: min(100%, 560px);
+        padding: clamp(28px, 7vw, 48px);
+        border: 1px solid rgb(255 255 255 / 12%);
+        border-radius: 28px;
+        background: rgb(25 27 38 / 92%);
+        box-shadow: 0 28px 90px rgb(0 0 0 / 42%);
+      }
+
+      .mark {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        place-items: center;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #ff0088, #a846f5);
+        font-size: 26px;
+      }
+
+      h1 { margin: 24px 0 10px; font-size: clamp(30px, 7vw, 42px); letter-spacing: -0.04em; }
+      p { color: #b7bac9; line-height: 1.65; }
+
+      .status {
+        margin: 28px 0;
+        padding: 18px;
+        border: 1px solid rgb(255 255 255 / 9%);
+        border-radius: 16px;
+        background: rgb(255 255 255 / 4%);
+      }
+
+      .status-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #8f93a5;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      #output { margin: 0; color: #f7f7fb; }
+
+      button {
+        width: 100%;
+        border: 0;
+        border-radius: 14px;
+        padding: 16px 22px;
+        background: linear-gradient(100deg, #ff0088, #d52d9d);
+        color: white;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: transform 140ms ease, filter 140ms ease;
+      }
+
+      button:hover { filter: brightness(1.12); transform: translateY(-1px); }
+      button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      button:active { transform: translateY(0); }
+      button:disabled { cursor: default; opacity: 0.8; }
+      button:disabled:hover { filter: none; transform: none; }
+
+      .note { margin: 18px 0 0; font-size: 13px; text-align: center; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <div class="mark" aria-hidden="true">🌀</div>
+      <h1>Phantom</h1>
+      <p>A small interactive interface demo. This page runs locally in your browser and does not request, store, or transmit credentials.</p>
+
+      <section class="status" aria-live="polite" aria-atomic="true">
+        <span class="status-label">Demo status</span>
+        <p id="output">Ready to run the local demo.</p>
+      </section>
+
+      <button id="activate" type="button">Run demo</button>
+      <p class="note">Local-only prototype · No account access or token data</p>
+    </main>
+
+    <script>
+      const button = document.querySelector("#activate");
+      const output = document.querySelector("#output");
+
+      button.addEventListener("click", () => {
+        output.textContent = "Demo active — the interface is running locally.";
+        button.textContent = "Demo active";
+        button.disabled = true;
+      });
+    </script>
+  </body>
+</html>
